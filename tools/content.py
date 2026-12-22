@@ -384,7 +384,9 @@ PROJECTS = [
       dict(id='walker', title='Making it walk', body=[
         ('p', 'Then we rebuilt it as a complete machine: four legs, one motor, and the battery onboard.'),
         ('p', 'The motor turns a steel shaft across the chassis through an <b>18T–24T–43T</b> gear train. On each side, a 14T gear on that shaft feeds a stack of 28T gears, and two of those carry the cranks for the front and back legs. One motor in, four coordinated legs out.')],
-        blocks=[('compare', [('tt2-cad-iso', 'CAD', 'Final assembly'),
+        blocks=[('side', [('p', '<b>On to the stairs.</b> The leg that began as a hand-cranked prototype now works under a whole machine, reaching from one step to the next.')],
+                 'tt2-stairs', 'Stepping up wooden stairs, steadied by hand.', {}),
+                ('compare', [('tt2-cad-iso', 'CAD', 'Final assembly'),
                              ('tt2-build', 'Hardware', 'The finished walker')],
                  'From CAD to hardware. The printed parts are PLA-CF.', {'ar': '1/1', 'contain': True}),
                 ('row', [('tt2-gear-train', 'One side’s gears, driving both leg cranks'), ('tt2-side-plates', 'The same side, assembled')], '', {}),
