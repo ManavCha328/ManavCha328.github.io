@@ -581,3 +581,8 @@ dialog.lightbox.single .lb-prev, dialog.lightbox.single .lb-next{display:none}
   .m-reel .tile:first-child{grid-row:auto; aspect-ratio:448/710; max-height:70vh}
   .m-reel .tile{aspect-ratio:16/9}
 }
+
+/* ---------- wide autoplaying clips: page hero, homepage ramp clip, paired loops ---------- */
+.hero-loop video, .m-loops video, .ramp-clip{display:block; width:100%; height:100%; object-fit:cover}
+.ramp-clip{object-position:70% 50%}
+.m-loops .loops-grid{display:grid; gap:10px}

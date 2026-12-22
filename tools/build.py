@@ -153,13 +153,10 @@ def feature_media(p, r):
                 f'<video data-loop muted loop playsinline preload="none" poster="{poster}" '
                 f'aria-label="LeKiwi V2 driving up to an object and picking it up"><source src="{r}assets/video/lekiwi-loop.mp4" type="video/mp4" /></video></div>')
     if s == 'terratrek':
-        # The CAD walking over the stairs beside the real leg being cranked.
-        return (f'<div class="feature-media"><span class="badge live">CAD vs. hardware</span><div class="split cad-hw">'
-                f'<video data-loop muted loop playsinline preload="none" poster="{r}assets/img/terratrek-cad-walk-poster.webp" '
-                f'aria-label="CAD animation of TerraTrek stepping over the stair rack"><source src="{r}assets/video/terratrek-cad-walk.mp4" type="video/mp4" /></video>'
-                f'<video data-loop muted loop playsinline preload="none" poster="{r}assets/img/terratrek-gait-poster.webp" '
-                f'aria-label="TerraTrek leg linkage stepping as the crank is turned by hand"><source src="{r}assets/video/terratrek-gait.mp4" type="video/mp4" /></video>'
-                f'</div></div>')
+        # The walker climbing the ramp on its own.
+        return (f'<div class="feature-media"><span class="badge live">Climbing on its own</span>'
+                f'<video class="ramp-clip" data-loop muted loop playsinline preload="none" poster="{r}assets/img/tt2-ramp-poster.webp" '
+                f'aria-label="TerraTrek walking up a ramp on four linkage legs"><source src="{r}assets/video/tt2-ramp.mp4" type="video/mp4" /></video></div>')
     badge = f'<span class="badge">{p["tile_badge"]}</span>' if p.get('tile_badge') else ''
     if s == 'climbing-robot':
         # The robot beside its climbing test: attached as the panel tilts to vertical.
@@ -410,6 +407,14 @@ def block_html(b, r):
         return (f'<figure class="fig m-single{" narrow" if opts.get("narrow") else ""}"{frame_style(opts)}><div class="frame loop-frame">'
                 f'<video data-loop muted loop playsinline preload="metadata" poster="{r}assets/img/{v}-poster.webp" aria-label="{esc(strip_tags(cap))}">'
                 f'<source src="{r}assets/video/{v}.mp4" type="video/mp4" /></video></div>{figcap(cap)}</figure>')
+    if kind == 'loops':
+        # Silent clips at one shared height, playing together while in view.
+        _, clips, cap = b
+        ratios = [dims(v + '-poster') for v in clips]
+        cols = ' '.join(f'{w / h:.3f}fr' for w, h in ratios)
+        cells = ''.join(f'<div class="frame" style="aspect-ratio:{w}/{h}"><video data-loop muted loop playsinline preload="metadata" poster="{r}assets/img/{v}-poster.webp" '
+                        f'aria-label="{esc(strip_tags(cap))}"><source src="{r}assets/video/{v}.mp4" type="video/mp4" /></video></div>' for v, (w, h) in zip(clips, ratios))
+        return f'<figure class="fig m-loops"><div class="loops-grid" style="grid-template-columns:{cols}">{cells}</div>{figcap(cap)}</figure>'
     if kind == 'side':
         # Text on the left, a looping silent clip on the right (stacks on phones).
         _, items, v, cap, opts = b
@@ -476,7 +481,14 @@ def build_project(i, p):
 ''')
     badge = f'<span class="tag">{esc(hopts["badge"])}</span>' if hopts.get('badge') else ''
     bg = ' style="background:#fff"' if hero_name == 'climber-robot' else ''
-    if p.get('hero_clip'):
+    if p.get('hero_loop'):
+        # One wide clip that plays on its own while in view.
+        clip = p['hero_loop']
+        o.append(f'''<div class="cs-hero">
+  <figure class="m-single" style="--ar:16/9"><div class="frame hero-loop"><video data-loop muted loop playsinline preload="metadata" poster="{r}assets/img/{clip}-poster.webp" aria-label="{esc(ALT.get(clip, p['title']))}"><source src="{r}assets/video/{clip}.mp4" type="video/mp4" /></video></div></figure>
+</div>
+''')
+    elif p.get('hero_clip'):
         # Photo beside a muted clip that plays on its own while in view.
         clip = p['hero_clip']
         o.append(f'''<div class="cs-hero">

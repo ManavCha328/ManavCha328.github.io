@@ -31,7 +31,7 @@
   if (loops.length && !reduceMotion && 'IntersectionObserver' in window) {
     var visible = new Map();
     var playing = null;
-    function groupOf(v){ return v.closest('.feature-media') || v; }
+    function groupOf(v){ return v.closest('.feature-media, .m-loops') || v; }
     function clipsIn(g){ return g.tagName === 'VIDEO' ? [g] : Array.prototype.slice.call(g.querySelectorAll('video[data-loop]')); }
     function pick(){
       var best = null, bestRatio = 0;
