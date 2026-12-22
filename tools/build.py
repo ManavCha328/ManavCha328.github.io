@@ -198,12 +198,12 @@ def build_index():
         <a class="btn" href="mailto:{EMAIL}">Email me</a>
         <a class="btn" href="tel:{PHONE_TEL}" aria-label="Phone: {PHONE}" title="{PHONE}">Phone</a>
       </div>
-      <p class="facts"><span><b>UIUC</b> Mechanical Engineering · CS minor</span><span><b>Expected graduation:</b> December 2027</span></p>
+      <p class="facts"><span><b>UIUC</b> Mechanical Engineering · CS minor</span><span><b>Expected graduation:</b> May 2028</span></p>
     </div>
     <section id="about" class="hero-about" aria-labelledby="about-h">
       <h2 id="about-h">About</h2>
       <p class="updated">Last updated: October 2026</p>
-      <p>I am a mechanical engineering student at the University of Illinois Urbana-Champaign (UIUC), with a minor in computer science. My interests are robotics hardware, CAD, and building and testing physical prototypes. I expect to graduate in December 2027.</p>
+      <p>I am a mechanical engineering student at the University of Illinois Urbana-Champaign (UIUC), with a minor in computer science. My interests are robotics hardware, CAD, and building and testing physical prototypes. I expect to graduate in May 2028.</p>
       <div id="about-more" hidden>
         <p>I do undergraduate research in UIUC’s Novel Mobile Robots Lab, where I work on a suction climbing robot for inspecting aircraft skins. I’m also the executive chair of SIGRobotics, a robotics club under ACM@UIUC. Leading the club has been one of my favorite parts of college. It’s where I designed LeKiwi, an open-source mobile manipulator that now has 100s of community builds.</p>
         <p>Last summer, I was an equipment engineering intern at Texas Instruments, where I designed tooling for semiconductor fab equipment. Two of those designs were filed as patent applications.</p>
