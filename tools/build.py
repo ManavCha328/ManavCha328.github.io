@@ -26,7 +26,14 @@ PHONE = '(630) 310-1851'
 PHONE_TEL = '+16303101851'
 LINKEDIN = 'https://www.linkedin.com/in/manavchandaka/'
 GITHUB = 'https://github.com/SIGRobotics-UIUC/LeKiwi'
-RESUME = 'assets/Manav_Chandaka_Resume.pdf'
+# Résumé PDF, e.g. 'assets/Manav_Chandaka_Resume.pdf'. Leave empty to hide
+# every résumé link on the site.
+RESUME = ''
+
+def resume_link(r, label, cls=''):
+    c = f' class="{cls}"' if cls else ''
+    return f'<a{c} href="{r}{RESUME}" target="_blank" rel="noopener">{label}</a>' if RESUME else ''
+
 FONTS = 'https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=IBM+Plex+Mono:wght@400;500;600&display=swap'
 
 _dims = {}
@@ -96,7 +103,7 @@ def header(r, home):
       <a href="{h}#experience">Experience</a>
       <a href="{h}#about">About</a>
       <a href="{h}#contact">Contact</a>
-      <a class="btn btn-sm" href="{r}{RESUME}" target="_blank" rel="noopener">Résumé</a>
+      {resume_link(r, 'Résumé', 'btn btn-sm')}
     </nav>
   </div>
 </header>
@@ -128,7 +135,7 @@ def footer(r, dark=False):
     <a href="tel:{PHONE_TEL}">{PHONE}</a>
     <a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a>
     <a href="{GITHUB}" target="_blank" rel="noopener nofollow">GitHub</a>
-    <a href="{r}{RESUME}" target="_blank" rel="noopener">Résumé</a>
+    {resume_link(r, 'Résumé')}
   </div>
 </footer>
 {LIGHTBOX}<script src="{r}assets/js/site.js" defer></script>
@@ -191,7 +198,7 @@ def build_index():
       <h1 class="hero-name">Manav<br />Chandaka</h1>
       <div class="hero-actions">
         <a class="btn primary" href="#work">See the work</a>
-        <a class="btn" href="{RESUME}" target="_blank" rel="noopener">Résumé (PDF)</a>
+        {resume_link('', 'Résumé (PDF)', 'btn')}
         <a class="btn" href="mailto:{EMAIL}">Email me</a>
         <a class="btn" href="tel:{PHONE_TEL}" aria-label="Phone: {PHONE}" title="{PHONE}">Phone</a>
       </div>
@@ -204,7 +211,7 @@ def build_index():
       <div id="about-more" hidden>
         <p>I do undergraduate research in UIUC’s Novel Mobile Robots Lab, where I work on a suction climbing robot for inspecting aircraft skins. I’m also the executive chair of SIGRobotics, a robotics club under ACM@UIUC. Leading the club has been one of my favorite parts of college. It’s where I designed LeKiwi, an open-source mobile manipulator that now has 100s of community builds.</p>
         <p>Last summer, I was an equipment engineering intern at Texas Instruments, where I designed tooling for semiconductor fab equipment. Two of those designs were filed as patent applications.</p>
-        <p>Feel free to contact me by email (<a class="ext" href="mailto:{EMAIL}">{EMAIL}</a>), phone (<a class="ext" href="tel:{PHONE_TEL}">{PHONE}</a>), or through <a class="ext" href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a>, <a class="ext" href="{GITHUB}" target="_blank" rel="noopener nofollow">GitHub</a>, or my <a class="ext" href="{RESUME}" target="_blank" rel="noopener">résumé</a>. My full project deck is on <a class="ext" href="https://www.canva.com/design/DAGuM3NbWBQ/75xrgGBHBqUiWjThlxlV5A/view?utm_content=DAGuM3NbWBQ&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=ha6b7d31971" target="_blank" rel="noopener">Canva</a>.</p>
+        <p>Feel free to contact me by email (<a class="ext" href="mailto:{EMAIL}">{EMAIL}</a>), phone (<a class="ext" href="tel:{PHONE_TEL}">{PHONE}</a>), or through <a class="ext" href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a> or <a class="ext" href="{GITHUB}" target="_blank" rel="noopener nofollow">GitHub</a>. My full project deck is on <a class="ext" href="https://www.canva.com/design/DAGuM3NbWBQ/75xrgGBHBqUiWjThlxlV5A/view?utm_content=DAGuM3NbWBQ&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=uniquelinks&amp;utlId=ha6b7d31971" target="_blank" rel="noopener">Canva</a>.</p>
       </div>
       <button type="button" class="btn btn-sm" id="about-toggle" aria-expanded="false" aria-controls="about-more">Read more</button>
     </section>
@@ -283,7 +290,7 @@ def build_index():
   <div class="wrap xp-wrap">
     <div class="xp-side">
       <h2 id="xp-h">Experience</h2>
-      <a class="btn btn-sm" href="{RESUME}" target="_blank" rel="noopener">Full résumé (PDF)</a>
+      {resume_link('', 'Full résumé (PDF)', 'btn btn-sm')}
     </div>
     <ol class="timeline">
 ''')
@@ -305,8 +312,9 @@ def build_index():
     rows = [('Email', EMAIL, f'mailto:{EMAIL}', ''),
             ('Phone', PHONE, f'tel:{PHONE_TEL}', ''),
             ('LinkedIn', 'linkedin.com/in/manavchandaka', LINKEDIN, ' target="_blank" rel="noopener"'),
-            ('GitHub', 'SIGRobotics-UIUC/LeKiwi', GITHUB, ' target="_blank" rel="noopener nofollow"'),
-            ('Résumé', 'Manav_Chandaka_Resume.pdf', RESUME, ' target="_blank" rel="noopener"')]
+            ('GitHub', 'SIGRobotics-UIUC/LeKiwi', GITHUB, ' target="_blank" rel="noopener nofollow"')]
+    if RESUME:
+        rows.append(('Résumé', RESUME.split('/')[-1], RESUME, ' target="_blank" rel="noopener"'))
     rows_html = ''.join(f'<a class="c-row" href="{h}"{a}><span class="c-k">{k}</span><span class="c-v">{esc(v)}</span>{ARROW}</a>' for k, v, h, a in rows)
     o.append(f'''<section class="contact" id="contact" aria-labelledby="contact-h">
   <div class="wrap contact-grid">
@@ -529,7 +537,7 @@ def build_project(i, p):
         o.append(f'<div class="wrap"><div class="cs-links">{ls}</div></div>\n')
     o.append(f'''<div class="wrap"><aside class="cs-cta" aria-label="Get in touch">
   <p>Want to talk through this project?<span>I’m happy to go deeper on the design decisions and testing.</span></p>
-  <div><a class="btn primary" href="mailto:{EMAIL}">Email me</a><a class="btn" href="{r}{RESUME}" target="_blank" rel="noopener">Résumé (PDF)</a></div>
+  <div><a class="btn primary" href="mailto:{EMAIL}">Email me</a>{resume_link(r, 'Résumé (PDF)', 'btn')}</div>
 </aside></div>
 ''')
     def nav_card(q, d):
